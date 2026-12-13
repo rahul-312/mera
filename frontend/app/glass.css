@@ -1,0 +1,297 @@
+/* Warm glass surfaces for the customer storefront. */
+body:has(> header) {
+  --frost: blur(22px) saturate(135%);
+  --rim: 1px solid rgba(255, 255, 255, 0.82);
+  --glow: inset 0 1px 1px #fff9, 0 10px 35px #6744110b, 0 1px 4px #67441108;
+  --curve: clamp(20px, 2vw, 38px);
+  background:
+    radial-gradient(ellipse 36% 35vw at 100% 0%, #f4cf77a8, transparent),
+    radial-gradient(ellipse 32% 26vw at 0 32vw, #ffda7e69, transparent),
+    radial-gradient(ellipse 45% 35vw at 60% 38vw, #d9be918c, transparent),
+    linear-gradient(124deg, #fbf3e4, #fffdf5 50%, #f5e7ce);
+  min-height: 100vh;
+}
+header,
+.collection span,
+article .actions button,
+#story,
+.veil aside,
+.ctas,
+.outline,
+.options button:not(.chosen) {
+  background: linear-gradient(125deg, #fffef8cc, #fffaf272);
+  border: var(--rim);
+  box-shadow: var(--glow);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+}
+header {
+  margin: 1.5vw 2.6vw 0;
+  padding: 0 2.4vw;
+  height: clamp(70px, 5.9vw, 100px);
+  border-radius: 100px;
+  position: sticky;
+  top: 12px;
+  z-index: 4;
+  background-color: #fff9ea52;
+}
+header .brand {
+  font-size: clamp(34px, 3.1vw, 60px);
+}
+.hero {
+  margin: 2.3vw 3.4vw 0;
+  gap: 1.5vw;
+  grid-template-columns: 1.13fr 1fr 1fr;
+  border: none;
+}
+.lead {
+  padding: 2.3vw 1vw 2.3vw 1.6vw;
+}
+.lead h1 {
+  font-size: 6.25vw;
+}
+.lead p {
+  max-width: 20em;
+}
+.dark,
+.outline,
+.options button,
+[role="status"] {
+  border-radius: 100px;
+}
+.dark {
+  background: linear-gradient(160deg, #393631, #161512 70%);
+  border: 1px solid #26231f;
+  box-shadow:
+    inset 0 1px 1px #ffffff45,
+    0 5px 14px #3927081f;
+}
+.hero .collection,
+.frame,
+.mainpic {
+  border-radius: var(--curve);
+  border: var(--rim);
+  box-shadow: var(--glow);
+  isolation: isolate;
+}
+.hero .collection {
+  min-height: 38vw;
+  min-width: 0;
+}
+.hero .collection:after {
+  display: none;
+}
+.hero .collection span {
+  inset: auto 1.2vw 1.2vw;
+  padding: 1vw 1.2vw 1vw 1.55vw;
+  border-radius: calc(var(--curve) * 0.72);
+  color: var(--ink);
+  font-size: 2.45vw;
+  background: linear-gradient(115deg, #fffdf2cf, #fffcf694);
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
+}
+.hero .collection span svg {
+  background: #ffffff70;
+  border: var(--rim);
+  padding: 0.72vw;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+.hero .collection:hover span {
+  background-color: #fff6;
+  transform: translateY(-3px);
+}
+.hero .collection:hover span svg {
+  background: var(--yellow);
+  transform: rotate(12deg);
+}
+/* Abstract fluted glass appears only in the absence of a collection cover. */
+.hero .collection:not(:has(img)) {
+  background:
+    radial-gradient(
+      circle at 63% 30%,
+      #fffdf4 0%,
+      #f5e7c9 19%,
+      #e4cca8 25%,
+      transparent 25.4%
+    ),
+    linear-gradient(132deg, #ece3d6, #b69b7d 54%, #68543c);
+}
+.hero .collection + .collection:not(:has(img)) {
+  background:
+    radial-gradient(
+      circle at 38% 33%,
+      #ffdb68,
+      #ffba00 22%,
+      #f0af0b 26%,
+      transparent 26.3%
+    ),
+    linear-gradient(50deg, #dbaf67, #f3d297 40%, #fff5dc 90%);
+}
+.hero .collection:not(:has(img))::before,
+.hero .collection:not(:has(img))::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 8% 38% -35% -30%;
+  height: auto;
+  border-radius: 50% 50% 0 0 / 29% 29% 0 0;
+  border: 1px solid #fff9;
+  transform: rotate(26deg);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #56320813 0%,
+      #ffffff45 0.5%,
+      #fffae708 2%,
+      #58371612 3%,
+      #fff6 3.4%
+    ),
+    linear-gradient(105deg, #fff9, #fffaea22 70%, #fff8);
+  backdrop-filter: blur(11px);
+  box-shadow:
+    inset -10px 0 25px #fff4,
+    10px -8px 28px #71450814;
+}
+.hero .collection:not(:has(img))::after {
+  inset: 45% -21% -40% 28%;
+  transform: rotate(-30deg);
+  background: linear-gradient(102deg, #fff7, #fff1 40%, #fff6);
+  backdrop-filter: blur(14px);
+}
+.hero .collection + .collection:not(:has(img))::before {
+  inset: 12% -28% -45% 39%;
+  transform: rotate(-26deg);
+}
+.hero .collection + .collection:not(:has(img))::after {
+  inset: 49% 15% -65% -25%;
+  transform: rotate(48deg);
+}
+.hero + .section {
+  min-height: 0;
+}
+#story {
+  margin: 0 3.4vw 1vw;
+  border-radius: var(--curve);
+  scroll-margin-top: 115px;
+}
+.veil {
+  background: #21180d3b;
+  padding: 12px;
+}
+.veil aside {
+  background-color: #fffbefbc;
+  border-radius: 24px;
+}
+article .actions button {
+  background-color: #fff9ed91;
+}
+aside input,
+.info input,
+.line img,
+.thumbs img {
+  border-radius: 12px;
+}
+aside input,
+.info input {
+  background: #ffffff8f;
+  border-color: #ad9e86;
+}
+.ctas {
+  border-radius: 34px;
+  padding: 6px;
+}
+[role="status"] {
+  border: 1px solid #fff6;
+  background: #191713df;
+  backdrop-filter: blur(12px);
+}
+@media (max-width: 900px) {
+  .lead h1 {
+    font-size: 6.25vw;
+  }
+  .lead p,
+  .lead .dark {
+    font-size: 13px;
+  }
+  .hero .collection span {
+    font-size: 2.85vw;
+  }
+  header {
+    padding: 0 4vw;
+  }
+}
+@media (max-width: 700px) {
+  body:has(> header) {
+    background:
+      radial-gradient(ellipse 70% 360px at 0 260px, #ffe5a2a8, transparent),
+      radial-gradient(ellipse 60% 400px at 100% 40px, #f4d3999c, transparent),
+      #fcf7ee;
+  }
+  header {
+    margin: 12px 3vw 0;
+    gap: 10px;
+    height: 60px;
+    top: 8px;
+  }
+  header .brand {
+    font-size: 30px;
+  }
+  .tools {
+    gap: clamp(10px, 3.5vw, 18px);
+  }
+  .hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3vw;
+    margin: 12px 4vw 0;
+  }
+  .lead {
+    padding: 16px 0 20px;
+  }
+  .lead h1 {
+    font-size: clamp(50px, 13vw, 72px);
+  }
+  .lead p {
+    font-size: 14px;
+  }
+  .hero .collection {
+    min-height: 64vw;
+  }
+  .hero:not(:has(img)) .collection {
+    min-height: 56vw;
+  }
+  .hero .collection span {
+    font-size: clamp(17px, 5vw, 30px);
+    inset: auto 1.6vw 1.6vw;
+    padding: 2vw 1.7vw 2vw 2.5vw;
+  }
+  .hero .collection span svg {
+    width: 6.7vw;
+    height: 6.7vw;
+    padding: 1.2vw;
+  }
+  .veil {
+    padding: 6px;
+  }
+  .veil aside {
+    padding: 22px 18px;
+  }
+  .ctas {
+    bottom: 8px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header,
+  .hero .collection span,
+  .veil aside,
+  .ctas,
+  article .actions button,
+  #story {
+    backdrop-filter: none;
+    background: var(--paper);
+  }
+}

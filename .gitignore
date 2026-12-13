@@ -1,0 +1,20 @@
+.venv/
+.env*
+node_modules/
+.next/
+__pycache__/
+*.sqlite3
+backend/media/
+*.log
+*.tsbuildinfo
+frontend/public/*.png
+frontend/next-env.d.ts
+
+# Local development and test artifacts
+/.github/modernize/.runtime/
+/frontend/AGENTS.md
+/backend/staticfiles/
+*.sqlite3-*
+/glass*.jpg
+/studio-*.jpg
+/sidebar.png
